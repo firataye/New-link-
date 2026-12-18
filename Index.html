@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>BYD Lottery</title>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0d1b2a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Safe Area Covers for Mobile Status & Navigation Bars */
+    .safe-area-top,
+    .safe-area-bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      background-color: #0d1b2a;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .safe-area-top {
+      top: 0;
+      height: env(safe-area-inset-top, 0px);
+    }
+
+    .safe-area-bottom {
+      bottom: 0;
+      height: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Main App Container */
+    .app-frame-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: #ffffff;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .app-iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background-color: #ffffff;
+    }
+
+    /* Fullscreen Loading Overlay with b.png */
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: #0d1b2a;
+      background-image: url('b.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .app-opening-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px 32px;
+      border-radius: 16px;
+      background: rgba(13, 27, 42, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .loader-spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .opening-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.2px;
+    }
+
+    /* Offline Popup Overlay */
+    .offline-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 27, 42, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 24px;
+    }
+
+    .offline-overlay.visible {
+      display: flex;
+    }
+
+    .offline-card {
+      width: 100%;
+      max-width: 340px;
+      background: #1b263b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .offline-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: rgba(255, 193, 7, 0.15);
+      color: #ffc107;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .offline-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .offline-message {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+    }
+
+    .retry-btn {
+      width: 100%;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #007bff;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .retry-btn:active {
+      opacity: 0.85;
+    }
+
+    .retry-btn:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="safe-area-top"></div>
+  <div class="safe-area-bottom"></div>
+
+  <div class="app-frame-container">
+    <div class="loading-overlay" id="frameLoader">
+      <div class="app-opening-card">
+        <div class="loader-spinner"></div>
+        <div class="opening-text" id="loaderStatus">Loading BYD lottery...</div>
+      </div>
+    </div>
+
+    <iframe id="appIframe" class="app-iframe" src="" allowfullscreen></iframe>
+  </div>
+
+  <!-- Offline Popup -->
+  <div class="offline-overlay" id="offlineOverlay" role="dialog" aria-modal="true" aria-labelledby="offlineTitle">
+    <div class="offline-card">
+      <div class="offline-icon">!</div>
+      <h2 class="offline-title" id="offlineTitle">No Internet Connection</h2>
+      <p class="offline-message" id="offlineMessage">
+        You are currently offline. Please turn on your mobile data or Wi-Fi and try again.
+      </p>
+      <button type="button" class="retry-btn" id="retryBtn">Try Again</button>
+    </div>
+  </div>
+
+  <script>
+    const TARGET_URL = "https://telegram.apps.shiqela.online/tme1";
+    let isAppLoaded = false;
+
+    const loader = document.getElementById('frameLoader');
+    const iframe = document.getElementById('appIframe');
+    const offlineOverlay = document.getElementById('offlineOverlay');
+    const offlineMessage = document.getElementById('offlineMessage');
+    const retryBtn = document.getElementById('retryBtn');
+
+    function showOfflinePopup(customMsg) {
+      if (customMsg) {
+        offlineMessage.textContent = customMsg;
+      } else {
+        offlineMessage.textContent = "You are currently offline. Please turn on your mobile data or Wi-Fi and try again.";
+      }
+      offlineOverlay.classList.add('visible');
+    }
+
+    function hideOfflinePopup() {
+      offlineOverlay.classList.remove('visible');
+    }
+
+    async function hasInternetConnection() {
+      if (!navigator.onLine) {
+        return false;
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+      try {
+        await fetch(TARGET_URL, {
+          method: 'HEAD',
+          mode: 'no-cors',
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        return true;
+      } catch (err) {
+        clearTimeout(timeoutId);
+        return false;
+      }
+    }
+
+    async function initAppView() {
+      if (loader) loader.style.display = 'flex';
+
+      const online = await hasInternetConnection();
+      if (!online) {
+        showOfflinePopup();
+        return;
+      }
+
+      hideOfflinePopup();
+
+      const minimumWaitTime = new Promise((resolve) => setTimeout(resolve, 5000));
+      const iframeLoadEvent = new Promise((resolve) => {
+        iframe.onload = () => {
+          isAppLoaded = true;
+          resolve();
+        };
+        iframe.onerror = () => {
+          showOfflinePopup();
+        };
+      });
+
+      iframe.src = TARGET_URL;
+
+      await Promise.all([minimumWaitTime, iframeLoadEvent]);
+      if (navigator.onLine && loader) {
+        loader.style.display = 'none';
+      }
+    }
+
+    retryBtn.addEventListener('click', async () => {
+      retryBtn.disabled = true;
+      retryBtn.textContent = "Checking...";
+
+      const online = await hasInternetConnection();
+      if (online) {
+        hideOfflinePopup();
+        retryBtn.disabled = false;
+        retryBtn.textContent = "Try Again";
+        if (!isAppLoaded) {
+          initAppView();
+        }
+      } else {
+        showOfflinePopup("Still offline. Please turn on your internet connection and tap Try Again.");
+        retryBtn.disabled = false;
+        retryBtn.textContent = "Try Again";
+      }
+    });
+
+    window.addEventListener('offline', () => {
+      showOfflinePopup();
+    });
+
+    window.addEventListener('online', async () => {
+      const online = await hasInternetConnection();
+      if (online) {
+        hideOfflinePopup();
+        if (!isAppLoaded) {
+          initAppView();
+        }
+      }
+    });
+
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        window.location.reload();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initAppView();
+    });
+  </script>
+</body>
+</html>
