@@ -1,344 +1,450 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>BYD Lottery</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071522">
+<title>UAE Proxy - Secure Web Browsing</title>
 
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #0d1b2a;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
+body {
+  background: #071522;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
 
-    /* Safe Area Covers for Mobile Status & Navigation Bars */
-    .safe-area-top,
-    .safe-area-bottom {
-      position: fixed;
-      left: 0;
-      right: 0;
-      background-color: #0d1b2a;
-      z-index: 30;
-      pointer-events: none;
-    }
+header {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  border-bottom: 1px solid #1e3448;
+  background: #0b1c2b;
+}
 
-    .safe-area-top {
-      top: 0;
-      height: env(safe-area-inset-top, 0px);
-    }
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+}
 
-    .safe-area-bottom {
-      bottom: 0;
-      height: env(safe-area-inset-bottom, 0px);
-    }
+.logo span {
+  color: #e7ad48;
+}
 
-    /* Main App Container */
-    .app-frame-container {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background-color: #ffffff;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
+.server {
+  color: #40d99a;
+  font-size: 12px;
+  background: #10372f;
+  padding: 9px 13px;
+  border-radius: 30px;
+}
 
-    .app-iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: none;
-      background-color: #ffffff;
-    }
+main {
+  width: 92%;
+  max-width: 850px;
+  margin: 55px auto;
+}
 
-    /* Fullscreen Loading Overlay with b.png */
-    .loading-overlay {
-      position: absolute;
-      inset: 0;
-      background-color: #0d1b2a;
-      background-image: url('b.png');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 20;
-      text-align: center;
-      padding: 20px;
-    }
+.hero {
+  text-align: center;
+  margin-bottom: 35px;
+}
 
-    .app-opening-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 24px 32px;
-      border-radius: 16px;
-      background: rgba(13, 27, 42, 0.75);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-    }
+.flag {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
 
-    .loader-spinner {
-      width: 42px;
-      height: 42px;
-      border: 4px solid rgba(255, 255, 255, 0.25);
-      border-top-color: #ffffff;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
+h1 {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
 
-    .opening-text {
-      font-size: 18px;
-      font-weight: 600;
-      color: #ffffff;
-      letter-spacing: -0.2px;
-    }
+h1 span {
+  color: #e7ad48;
+}
 
-    /* Offline Popup Overlay */
-    .offline-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(13, 27, 42, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 24px;
-    }
+.hero p {
+  color: #9aafc0;
+  font-size: 14px;
+  line-height: 1.7;
+}
 
-    .offline-overlay.visible {
-      display: flex;
-    }
+.proxy-card {
+  background: #102538;
+  border: 1px solid #294359;
+  border-radius: 18px;
+  padding: 25px;
+}
 
-    .offline-card {
-      width: 100%;
-      max-width: 340px;
-      background: #1b263b;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 18px;
-      padding: 28px 24px;
-      text-align: center;
-      color: #ffffff;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-    }
+.status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 13px;
+  border-radius: 10px;
+  background: #0a1b29;
+  color: #a8bac9;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
 
-    .offline-icon {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 16px;
-      border-radius: 50%;
-      background: rgba(255, 193, 7, 0.15);
-      color: #ffc107;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      font-weight: 700;
-    }
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #e7ad48;
+  border-radius: 50%;
+}
 
-    .offline-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #d3e0eb;
+}
 
-    .offline-message {
-      font-size: 14px;
-      line-height: 1.5;
-      color: #cbd5e1;
-      margin-bottom: 22px;
-    }
+.url-box {
+  display: flex;
+  gap: 10px;
+}
 
-    .retry-btn {
-      width: 100%;
-      padding: 13px 20px;
-      border: none;
-      border-radius: 10px;
-      background: #007bff;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s ease, opacity 0.2s ease;
-    }
+input {
+  min-width: 0;
+  flex: 1;
+  background: #081a29;
+  border: 1px solid #36536b;
+  color: white;
+  padding: 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
+}
 
-    .retry-btn:active {
-      opacity: 0.85;
-    }
+input:focus {
+  border-color: #e7ad48;
+}
 
-    .retry-btn:disabled {
-      opacity: 0.65;
-      cursor: default;
-    }
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 15px 20px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
 
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-  </style>
+.connect {
+  background: #e7ad48;
+  color: #142131;
+}
+
+.connect:hover {
+  background: #f5c56e;
+}
+
+.disconnect {
+  background: #263e52;
+  color: white;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.browser-section {
+  display: none;
+  margin-top: 25px;
+}
+
+.browser-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.browser-top span {
+  color: #40d99a;
+}
+
+iframe {
+  width: 100%;
+  height: 65vh;
+  min-height: 400px;
+  background: white;
+  border: none;
+  border-radius: 12px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.feature {
+  padding: 17px 10px;
+  text-align: center;
+  background: #102538;
+  border: 1px solid #263e52;
+  border-radius: 12px;
+}
+
+.feature-icon {
+  font-size: 23px;
+  margin-bottom: 9px;
+}
+
+.feature h3 {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.feature p {
+  color: #8da3b5;
+  font-size: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 10px;
+  color: #75899a;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  main {
+    margin: 35px auto;
+  }
+
+  h1 {
+    font-size: 29px;
+  }
+
+  .proxy-card {
+    padding: 18px;
+  }
+
+  .url-box {
+    flex-direction: column;
+  }
+
+  .connect {
+    width: 100%;
+  }
+
+  .features {
+    gap: 7px;
+  }
+
+  .feature {
+    padding: 13px 5px;
+  }
+
+  iframe {
+    height: 60vh;
+  }
+}
+</style>
 </head>
+
 <body>
 
-  <div class="safe-area-top"></div>
-  <div class="safe-area-bottom"></div>
+<header>
+  <div class="logo">UAE<span>PROXY</span></div>
+  <div class="server">● UAE SERVER</div>
+</header>
 
-  <div class="app-frame-container">
-    <div class="loading-overlay" id="frameLoader">
-      <div class="app-opening-card">
-        <div class="loader-spinner"></div>
-        <div class="opening-text" id="loaderStatus">Loading BYD lottery...</div>
-      </div>
-    </div>
+<main>
 
-    <iframe id="appIframe" class="app-iframe" src="" allowfullscreen></iframe>
+<section class="hero">
+  <div class="flag">🇦🇪</div>
+  <h1>UAE Web <span>Proxy</span></h1>
+  <p>
+    Browse websites through our proxy server.
+    No VPN application installation required.
+  </p>
+</section>
+
+<section class="proxy-card">
+
+  <div class="status" id="status">
+    <span class="dot"></span>
+    <span id="statusText">Ready to connect</span>
   </div>
 
-  <!-- Offline Popup -->
-  <div class="offline-overlay" id="offlineOverlay" role="dialog" aria-modal="true" aria-labelledby="offlineTitle">
-    <div class="offline-card">
-      <div class="offline-icon">!</div>
-      <h2 class="offline-title" id="offlineTitle">No Internet Connection</h2>
-      <p class="offline-message" id="offlineMessage">
-        You are currently offline. Please turn on your mobile data or Wi-Fi and try again.
-      </p>
-      <button type="button" class="retry-btn" id="retryBtn">Try Again</button>
-    </div>
+  <label for="website">Enter website address</label>
+
+  <div class="url-box">
+    <input
+      type="text"
+      id="website"
+      placeholder="https://example.com"
+      autocomplete="url"
+    >
+
+    <button class="connect" id="connectBtn">
+      Connect →
+    </button>
   </div>
 
-  <script>
-    const TARGET_URL = "https://telegram.apps.shiqela.online/tme1";
-    let isAppLoaded = false;
+  <button class="disconnect" id="disconnectBtn">
+    Disconnect
+  </button>
 
-    const loader = document.getElementById('frameLoader');
-    const iframe = document.getElementById('appIframe');
-    const offlineOverlay = document.getElementById('offlineOverlay');
-    const offlineMessage = document.getElementById('offlineMessage');
-    const retryBtn = document.getElementById('retryBtn');
+  <div class="browser-section" id="browserSection">
 
-    function showOfflinePopup(customMsg) {
-      if (customMsg) {
-        offlineMessage.textContent = customMsg;
-      } else {
-        offlineMessage.textContent = "You are currently offline. Please turn on your mobile data or Wi-Fi and try again.";
-      }
-      offlineOverlay.classList.add('visible');
+    <div class="browser-top">
+      <strong>Browser Window</strong>
+      <span id="browserStatus">● Loading</span>
+    </div>
+
+    <iframe
+      id="browser"
+      title="Proxy Browser"
+      sandbox="allow-scripts allow-forms allow-same-origin"
+      referrerpolicy="no-referrer"
+    ></iframe>
+
+  </div>
+
+</section>
+
+<section class="features">
+
+  <div class="feature">
+    <div class="feature-icon">🇦🇪</div>
+    <h3>UAE Server</h3>
+    <p>UAE-based routing required</p>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">🌐</div>
+    <h3>Web Browsing</h3>
+    <p>Browser-based access</p>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">📱</div>
+    <h3>Mobile Ready</h3>
+    <p>Phone-friendly interface</p>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  UAE Proxy © 2026 · Web browsing service
+</footer>
+
+<script>
+const website = document.getElementById("website");
+const browser = document.getElementById("browser");
+const statusText = document.getElementById("statusText");
+const browserStatus = document.getElementById("browserStatus");
+const browserSection = document.getElementById("browserSection");
+const connectBtn = document.getElementById("connectBtn");
+
+function setStatus(message) {
+  statusText.textContent = message;
+}
+
+function connectProxy() {
+
+  let address = website.value.trim();
+
+  if (!address) {
+    alert("Please enter a website address.");
+    return;
+  }
+
+  if (!/^https?:\/\//i.test(address)) {
+    address = "https://" + address;
+  }
+
+  try {
+    const parsed = new URL(address);
+
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+      throw new Error("Invalid URL");
     }
 
-    function hideOfflinePopup() {
-      offlineOverlay.classList.remove('visible');
-    }
+  } catch {
+    alert("Please enter a valid website address.");
+    return;
+  }
 
-    async function hasInternetConnection() {
-      if (!navigator.onLine) {
-        return false;
-      }
+  // Change this endpoint if your backend uses another domain.
+  const proxyEndpoint = "/proxy";
 
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 6000);
+  const proxyUrl =
+    proxyEndpoint + "?url=" + encodeURIComponent(address);
 
-      try {
-        await fetch(TARGET_URL, {
-          method: 'HEAD',
-          mode: 'no-cors',
-          cache: 'no-store',
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-        return true;
-      } catch (err) {
-        clearTimeout(timeoutId);
-        return false;
-      }
-    }
+  connectBtn.disabled = true;
+  connectBtn.textContent = "Connecting...";
+  setStatus("Sending request to proxy server...");
 
-    async function initAppView() {
-      if (loader) loader.style.display = 'flex';
+  browserSection.style.display = "block";
+  browserStatus.textContent = "● Loading";
 
-      const online = await hasInternetConnection();
-      if (!online) {
-        showOfflinePopup();
-        return;
-      }
+  browser.onload = () => {
+    setStatus("Proxy page loaded");
+    browserStatus.textContent = "● Page loaded";
+    connectBtn.disabled = false;
+    connectBtn.textContent = "Connect →";
+  };
 
-      hideOfflinePopup();
+  browser.onerror = () => {
+    setStatus("Unable to load website");
+    browserStatus.textContent = "● Error";
+    connectBtn.disabled = false;
+    connectBtn.textContent = "Connect →";
+  };
 
-      const minimumWaitTime = new Promise((resolve) => setTimeout(resolve, 5000));
-      const iframeLoadEvent = new Promise((resolve) => {
-        iframe.onload = () => {
-          isAppLoaded = true;
-          resolve();
-        };
-        iframe.onerror = () => {
-          showOfflinePopup();
-        };
-      });
+  browser.src = proxyUrl;
 
-      iframe.src = TARGET_URL;
+  // The iframe may not report every cross-origin error.
+  setTimeout(() => {
+    connectBtn.disabled = false;
+    connectBtn.textContent = "Connect →";
+  }, 10000);
+}
 
-      await Promise.all([minimumWaitTime, iframeLoadEvent]);
-      if (navigator.onLine && loader) {
-        loader.style.display = 'none';
-      }
-    }
+function disconnectProxy() {
 
-    retryBtn.addEventListener('click', async () => {
-      retryBtn.disabled = true;
-      retryBtn.textContent = "Checking...";
+  browser.src = "about:blank";
+  browserSection.style.display = "none";
 
-      const online = await hasInternetConnection();
-      if (online) {
-        hideOfflinePopup();
-        retryBtn.disabled = false;
-        retryBtn.textContent = "Try Again";
-        if (!isAppLoaded) {
-          initAppView();
-        }
-      } else {
-        showOfflinePopup("Still offline. Please turn on your internet connection and tap Try Again.");
-        retryBtn.disabled = false;
-        retryBtn.textContent = "Try Again";
-      }
-    });
+  setStatus("Disconnected");
+  browserStatus.textContent = "● Disconnected";
 
-    window.addEventListener('offline', () => {
-      showOfflinePopup();
-    });
+  connectBtn.disabled = false;
+  connectBtn.textContent = "Connect →";
+}
 
-    window.addEventListener('online', async () => {
-      const online = await hasInternetConnection();
-      if (online) {
-        hideOfflinePopup();
-        if (!isAppLoaded) {
-          initAppView();
-        }
-      }
-    });
+document.getElementById("connectBtn")
+  .addEventListener("click", connectProxy);
 
-    window.addEventListener('pageshow', (event) => {
-      if (event.persisted) {
-        window.location.reload();
-      }
-    });
+document.getElementById("disconnectBtn")
+  .addEventListener("click", disconnectProxy);
 
-    document.addEventListener('DOMContentLoaded', () => {
-      initAppView();
-    });
-  </script>
+website.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    connectProxy();
+  }
+});
+</script>
+
 </body>
 </html>
