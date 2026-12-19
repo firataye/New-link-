@@ -3,571 +3,205 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071522">
-<title>Frankfurt Proxy - Germany</title>
-
+<title>Frankfurt Proxy</title>
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: #071522;
-  color: white;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-}
-
-header {
-  min-height: 65px;
-  padding: 12px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #0b1c2b;
-  border-bottom: 1px solid #1e3448;
-}
-
-.logo {
-  font-size: 21px;
-  font-weight: 800;
-}
-
-.logo span, h1 span {
-  color: #e7ad48;
-}
-
-.server {
-  font-size: 11px;
-  color: #40d99a;
-  background: #10372f;
-  padding: 10px 12px;
-  border-radius: 25px;
-}
-
-main {
-  width: 92%;
-  max-width: 850px;
-  margin: 30px auto;
-}
-
-.hero {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.flag {
-  font-size: 48px;
-  margin-bottom: 10px;
-}
-
-h1 {
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-.hero p {
-  color: #9aafc0;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.proxy-card {
-  background: #102538;
-  border: 1px solid #294359;
-  border-radius: 16px;
-  padding: 20px;
-}
-
-.status {
-  background: #0a1b29;
-  color: #a8bac9;
-  text-align: center;
-  padding: 13px;
-  border-radius: 9px;
-  font-size: 13px;
-  margin-bottom: 18px;
-}
-
-label {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 9px;
-  color: #d3e0eb;
-}
-
-.url-box {
-  display: flex;
-  gap: 9px;
-}
-
-input {
-  min-width: 0;
-  flex: 1;
-  background: #081a29;
-  border: 1px solid #36536b;
-  color: white;
-  padding: 14px;
-  border-radius: 9px;
-  font-size: 14px;
-  outline: none;
-}
-
-input:focus {
-  border-color: #e7ad48;
-}
-
-button {
-  border: 0;
-  border-radius: 9px;
-  padding: 12px 16px;
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: wait;
-}
-
-.connect, .go {
-  background: #e7ad48;
-  color: #142131;
-}
-
-.disconnect {
-  width: 100%;
-  margin-top: 10px;
-  background: #263e52;
-  color: white;
-}
-
-.browser-section {
-  display: none;
-  margin-top: 22px;
-}
-
-.browser-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-  font-size: 13px;
-}
-
-.browser-top span {
-  color: #40d99a;
-}
-
-.browser-controls {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 10px;
-  align-items: center;
-}
-
-.browser-controls button {
-  background: #263e52;
-  color: white;
-  padding: 12px;
-  min-width: 42px;
-}
-
-.browser-controls input {
-  padding: 11px;
-  font-size: 12px;
-}
-
-.browser-controls .go {
-  background: #e7ad48;
-  color: #142131;
-}
-
-.browser-frame {
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid #36536b;
-}
-
-iframe {
-  display: block;
-  width: 100%;
-  height: 70vh;
-  min-height: 420px;
-  border: none;
-  background: white;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.feature {
-  background: #102538;
-  border: 1px solid #263e52;
-  border-radius: 10px;
-  padding: 15px 5px;
-  text-align: center;
-}
-
-.feature-icon {
-  font-size: 22px;
-  margin-bottom: 7px;
-}
-
-.feature h3 {
-  font-size: 12px;
-  margin-bottom: 5px;
-}
-
-.feature p {
-  font-size: 10px;
-  color: #8da3b5;
-}
-
-footer {
-  text-align: center;
-  padding: 22px;
-  color: #75899a;
-  font-size: 11px;
-}
-
-@media(max-width: 500px) {
-  main {
-    margin: 20px auto;
-  }
-
-  h1 {
-    font-size: 26px;
-  }
-
-  .proxy-card {
-    padding: 13px;
-  }
-
-  .url-box {
-    flex-direction: column;
-  }
-
-  .connect {
-    width: 100%;
-  }
-
-  .browser-controls {
-    gap: 4px;
-  }
-
-  .browser-controls button {
-    min-width: 34px;
-    padding: 10px 8px;
-  }
-
-  iframe {
-    height: 65vh;
-    min-height: 350px;
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#071522;color:#fff;font-family:Arial,sans-serif}
+header{height:55px;padding:0 4%;display:flex;align-items:center;justify-content:space-between;background:#0b1c2b;border-bottom:1px solid #263e52}
+.logo{font-size:19px;font-weight:800}
+.logo span,h1 span{color:#e7ad48}
+.server{font-size:10px;color:#40d99a;background:#10372f;padding:8px;border-radius:20px}
+main{width:94%;max-width:850px;margin:15px auto}
+.hero{text-align:center;margin-bottom:14px}
+.flag{font-size:34px}
+h1{font-size:25px;margin:5px}
+.hero p{font-size:12px;color:#9aafc0}
+.card{background:#102538;border:1px solid #294359;border-radius:13px;padding:13px}
+.status{background:#081a29;padding:10px;text-align:center;border-radius:8px;color:#a8bac9;font-size:12px;margin-bottom:12px}
+label{font-size:12px;display:block;margin-bottom:7px}
+input{min-width:0;flex:1;width:100%;background:#081a29;border:1px solid #36536b;color:white;padding:12px;border-radius:8px;outline:none}
+button{border:0;border-radius:8px;padding:11px 13px;font-weight:bold;cursor:pointer}
+.connect,.go{background:#e7ad48;color:#142131}
+.urlbox{display:flex;gap:7px}
+.disconnect{width:100%;margin-top:8px;background:#263e52;color:white}
+.browser{display:none;margin-top:13px}
+.toolbar{background:#0b1c2b;padding:10px;border-radius:10px 10px 0 0}
+.toolbar-top{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.toolbar-top button{background:transparent;color:white;font-size:19px;padding:3px}
+.domain{flex:1;text-align:center;min-width:0}
+.domain strong{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.domain small{font-size:10px;color:#9aafc0}
+.toolbar-actions{display:flex;align-items:center;gap:5px}
+.toolbar-actions button{background:#263e52;color:white;padding:9px}
+.address-row{display:flex;gap:5px}
+.address-row input{font-size:11px;padding:10px}
+.frame{background:white;border-radius:0 0 9px 9px;overflow:hidden}
+iframe{display:block;width:100%;height:72vh;min-height:350px;border:0;background:white}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.feature{background:#102538;border:1px solid #263e52;border-radius:9px;padding:11px 4px;text-align:center}
+.feature b{font-size:11px}
+.feature p{font-size:9px;color:#8da3b5;margin-top:4px}
+footer{text-align:center;padding:15px;color:#75899a;font-size:10px}
+@media(max-width:450px){
+main{margin:11px auto}
+.card{padding:10px}
+.urlbox{gap:5px}
+.urlbox button{padding:10px}
+.toolbar-actions button{padding:8px}
+iframe{height:68vh;min-height:320px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">FRANKFURT<span>PROXY</span></div>
-  <div class="server">● GERMANY SERVER</div>
+<div class="logo">FRANKFURT<span>PROXY</span></div>
+<div class="server">● GERMANY</div>
 </header>
 
 <main>
-
 <section class="hero">
-  <div class="flag">🇩🇪</div>
-  <h1>Frankfurt Web <span>Proxy</span></h1>
-  <p>
-    Browse supported websites through our proxy browser.
-    No VPN installation required.
-  </p>
+<div class="flag">🇩🇪</div>
+<h1>Frankfurt Web <span>Proxy</span></h1>
+<p>Browse supported websites through your web browser.</p>
 </section>
 
-<section class="proxy-card">
+<section class="card">
+<div class="status" id="status">● Ready to connect</div>
 
-  <div class="status" id="status">
-    ● Ready to connect
-  </div>
+<label for="website">Enter website address</label>
+<div class="urlbox">
+<input id="website" placeholder="https://example.com">
+<button class="connect" id="connect">Connect →</button>
+</div>
 
-  <label for="website">Enter website address</label>
+<button class="disconnect" id="disconnect">Disconnect</button>
 
-  <div class="url-box">
-    <input
-      id="website"
-      type="text"
-      placeholder="https://example.com"
-      autocomplete="url"
-    >
-    <button class="connect" id="connectBtn">
-      Connect →
-    </button>
-  </div>
+<section class="browser" id="browser">
+<div class="toolbar">
+<div class="toolbar-top">
+<button id="close" title="Close">✕</button>
+<div class="domain">
+<strong id="domain">Website</strong>
+<small>Frankfurt Proxy</small>
+</div>
+<div class="toolbar-actions">
+<button id="back" title="Back">←</button>
+<button id="forward" title="Forward">→</button>
+<button id="refresh" title="Refresh">↻</button>
+<button id="menu" title="History">⋮</button>
+</div>
+</div>
+<div class="address-row">
+<input id="address" placeholder="Website address">
+<button class="go" id="go">Go</button>
+</div>
+</div>
 
-  <button class="disconnect" id="disconnectBtn">
-    Disconnect
-  </button>
-
-  <div class="browser-section" id="browserSection">
-
-    <div class="browser-top">
-      <strong>🌐 Private Browser</strong>
-      <span id="browserStatus">● Ready</span>
-    </div>
-
-    <div class="browser-controls">
-      <button id="backBtn" title="Back">←</button>
-      <button id="forwardBtn" title="Forward">→</button>
-      <button id="refreshBtn" title="Refresh">↻</button>
-
-      <input
-        id="browserAddress"
-        type="text"
-        placeholder="Enter website"
-      >
-
-      <button class="go" id="goBtn">Go</button>
-    </div>
-
-    <div class="browser-frame">
-      <iframe
-        id="browser"
-        title="Frankfurt Proxy Browser"
-        referrerpolicy="no-referrer"
-        sandbox="allow-scripts allow-forms allow-same-origin"
-      ></iframe>
-    </div>
-
-  </div>
-
+<div class="frame">
+<iframe id="view" title="Proxy browser"
+referrerpolicy="no-referrer"></iframe>
+</div>
+</section>
 </section>
 
 <section class="features">
-
-  <div class="feature">
-    <div class="feature-icon">🇩🇪</div>
-    <h3>Frankfurt</h3>
-    <p>Germany location</p>
-  </div>
-
-  <div class="feature">
-    <div class="feature-icon">🌐</div>
-    <h3>Web Browser</h3>
-    <p>Supported websites</p>
-  </div>
-
-  <div class="feature">
-    <div class="feature-icon">📱</div>
-    <h3>Mobile Ready</h3>
-    <p>Responsive design</p>
-  </div>
-
+<div class="feature">🇩🇪<br><b>Frankfurt</b><p>Server location</p></div>
+<div class="feature">🌐<br><b>Web Browser</b><p>Online browsing</p></div>
+<div class="feature">📱<br><b>Mobile Ready</b><p>Responsive</p></div>
 </section>
-
 </main>
 
-<footer>
-  Frankfurt Proxy © 2026
-</footer>
+<footer>Frankfurt Proxy © 2026</footer>
 
 <script>
+const API="https://browse.birrgo.online";
+const $=id=>document.getElementById(id);
+const frame=$("view");
+let history=[],index=-1;
 
-// YOUR EXISTING PROXY BACKEND
-// Replace this with your Frankfurt backend URL
-// once your server is deployed there.
-
-const API = "https://uae-proxy-4xzo.onrender.com/proxy";
-
-const website = document.getElementById("website");
-const browser = document.getElementById("browser");
-const status = document.getElementById("status");
-const browserStatus = document.getElementById("browserStatus");
-const browserSection = document.getElementById("browserSection");
-const browserAddress = document.getElementById("browserAddress");
-const connectBtn = document.getElementById("connectBtn");
-
-let historyList = [];
-let historyIndex = -1;
-let loadTimer = null;
-
-function normalizeURL(value) {
-  value = value.trim();
-
-  if (!value) {
-    throw new Error("Please enter a website address.");
-  }
-
-  if (!/^https?:\/\//i.test(value)) {
-    value = "https://" + value;
-  }
-
-  const url = new URL(value);
-
-  if (!["http:", "https:"].includes(url.protocol)) {
-    throw new Error("Invalid website address.");
-  }
-
-  return url.href;
+function normalize(value){
+value=value.trim();
+if(!value)throw Error("Enter a website address");
+if(!/^https?:\/\//i.test(value))value="https://"+value;
+const u=new URL(value);
+if(!["http:","https:"].includes(u.protocol)||u.username||u.password)throw Error("Invalid URL");
+return u.href;
 }
 
-function loadPage(address, saveHistory = true) {
+function showPage(value,save=true){
+let url;
+try{url=normalize(value)}catch(e){alert(e.message);return}
 
-  let url;
-
-  try {
-    url = normalizeURL(address);
-  } catch (error) {
-    alert(error.message);
-    return;
-  }
-
-  if (saveHistory) {
-    historyList = historyList.slice(0, historyIndex + 1);
-    historyList.push(url);
-    historyIndex++;
-  }
-
-  browserAddress.value = url;
-  website.value = url;
-
-  browserSection.style.display = "block";
-
-  status.textContent = "Connecting through proxy...";
-  browserStatus.textContent = "● Loading";
-
-  connectBtn.disabled = true;
-  connectBtn.textContent = "Loading...";
-
-  clearTimeout(loadTimer);
-
-  browser.src =
-    API + "?url=" + encodeURIComponent(url);
-
-  loadTimer = setTimeout(() => {
-    connectBtn.disabled = false;
-    connectBtn.textContent = "Connect →";
-
-    if (browserStatus.textContent === "● Loading") {
-      status.textContent =
-        "Still waiting. Check proxy server response.";
-    }
-  }, 25000);
+if(save){
+history=history.slice(0,index+1);
+history.push(url);
+index++;
 }
 
-browser.addEventListener("load", () => {
+$("browser").style.display="block";
+$("address").value=url;
+$("website").value=url;
+$("domain").textContent=new URL(url).hostname;
+$("status").textContent="● Connecting...";
+frame.src=API+"/proxy?url="+encodeURIComponent(url);
+}
 
-  clearTimeout(loadTimer);
+function updateAddress(url){
+try{
+const u=normalize(url);
+$("address").value=u;
+$("domain").textContent=new URL(u).hostname;
+if(history[index]!==u){
+history=history.slice(0,index+1);
+history.push(u);
+index++;
+}
+}catch(e){}
+}
 
-  status.textContent = "Proxy page loaded";
-  browserStatus.textContent = "● Loaded";
-
-  connectBtn.disabled = false;
-  connectBtn.textContent = "Connect →";
-
+window.addEventListener("message",e=>{
+if(e.origin!==API||e.source!==frame.contentWindow)return;
+if(e.data&&e.data.type==="proxy-navigation"){
+updateAddress(e.data.url);
+}
 });
 
-function connectProxy() {
-  loadPage(website.value);
-}
-
-function openAddress() {
-  loadPage(browserAddress.value);
-}
-
-function goBack() {
-
-  if (historyIndex > 0) {
-    historyIndex--;
-
-    loadPage(
-      historyList[historyIndex],
-      false
-    );
-  }
-
-}
-
-function goForward() {
-
-  if (historyIndex < historyList.length - 1) {
-    historyIndex++;
-
-    loadPage(
-      historyList[historyIndex],
-      false
-    );
-  }
-
-}
-
-function refreshPage() {
-
-  if (historyIndex >= 0) {
-    loadPage(
-      historyList[historyIndex],
-      false
-    );
-  }
-
-}
-
-function disconnectProxy() {
-
-  clearTimeout(loadTimer);
-
-  browser.src = "about:blank";
-
-  browserSection.style.display = "none";
-
-  historyList = [];
-  historyIndex = -1;
-
-  status.textContent = "Disconnected";
-  browserStatus.textContent = "● Disconnected";
-
-  connectBtn.disabled = false;
-  connectBtn.textContent = "Connect →";
-
-}
-
-connectBtn.addEventListener("click", connectProxy);
-
-document.getElementById("goBtn")
-  .addEventListener("click", openAddress);
-
-document.getElementById("backBtn")
-  .addEventListener("click", goBack);
-
-document.getElementById("forwardBtn")
-  .addEventListener("click", goForward);
-
-document.getElementById("refreshBtn")
-  .addEventListener("click", refreshPage);
-
-document.getElementById("disconnectBtn")
-  .addEventListener("click", disconnectProxy);
-
-website.addEventListener("keydown", event => {
-  if (event.key === "Enter") connectProxy();
+frame.addEventListener("load",()=>{
+$("status").textContent="● Page response received";
 });
 
-browserAddress.addEventListener("keydown", event => {
-  if (event.key === "Enter") openAddress();
-});
+function goBack(){
+if(index>0)showPage(history[--index],false);
+}
+function goForward(){
+if(index<history.length-1)showPage(history[++index],false);
+}
+function refresh(){
+if(index>=0)showPage(history[index],false);
+}
+function closeBrowser(){
+frame.src="about:blank";
+$("browser").style.display="none";
+$("status").textContent="Disconnected";
+history=[];
+index=-1;
+}
 
+$("connect").onclick=()=>showPage($("website").value);
+$("go").onclick=()=>showPage($("address").value);
+$("back").onclick=goBack;
+$("forward").onclick=goForward;
+$("refresh").onclick=refresh;
+$("close").onclick=closeBrowser;
+$("disconnect").onclick=closeBrowser;
+$("menu").onclick=()=>{
+alert(history.length?history.map((v,i)=>(i===index?"➜ ":"")+v).join("\n"):"No browsing history");
+};
+$("website").onkeydown=e=>{if(e.key==="Enter")showPage(e.target.value)};
+$("address").onkeydown=e=>{if(e.key==="Enter")showPage(e.target.value)};
 </script>
-
 </body>
 </html>
