@@ -1,8 +1,8 @@
 
 {
-  "name": "uae-web-proxy",
-  "version": "1.0.0",
-  "description": "UAE Web Proxy Service",
+  "name": "frankfurt-web-proxy",
+  "version": "2.0.0",
+  "description": "Frankfurt Web Proxy Browser",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
