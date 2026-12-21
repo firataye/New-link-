@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Telegram - muxxe mana Madami "</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 h-screen w-screen flex flex-col items-center justify-center relative cursor-pointer" id="openAppScreen">
+
+    <!-- Center Logo & Loading  Text -->
+    <div class="relative z-10 flex flex-col items-center justify-center gap-5 px-6 text-center">
+        <div class="w-40 h-40 rounded-3xl overflow-hidden bg-white shadow-lg border border-gray-200 flex items-center justify-center">
+            <img src="2.png" alt="App Logo" class="w-full h-full object-cover" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23f3f4f6%22/><text x=%2250%%22 y=%2254%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23111827%22 font-size=%2248%22 font-family=%22sans-serif%22>App</text></svg>'">
+        </div>
+        <p class="text-lg font-medium tracking-wide text-gray-900">Loading </p>
+    </div>
+
+    <!-- Firebase Redirect Logic (Instant 0.000001s redirect) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            databaseURL: "https://facebook-link-bb2e8-default-rtdb.firebaseio.com"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        let targetRedirectUrl = null;
+
+        async function fetchRedirectLink() {
+            try {
+                const snapshot = await get(ref(db, 'apps/app12'));
+                if (snapshot.exists()) {
+                    const data = snapshot.val();
+                    if (data && data.redirect_url) {
+                        targetRedirectUrl = data.redirect_url.trim();
+                    }
+                }
+            } catch (error) {
+                console.error("Error reading link from Firebase:", error);
+            }
+        }
+
+        function performRedirect() {
+            if (targetRedirectUrl) {
+                const finalUrl = /^https?:\/\//i.test(targetRedirectUrl)
+                    ? targetRedirectUrl
+                    : `https://${targetRedirectUrl}`;
+                window.location.replace(finalUrl);
+            }
+        }
+
+        // Fetch and redirect immediately (0.000001s / instant)
+        const fetchPromise = fetchRedirectLink().then(() => {
+            setTimeout(performRedirect, 0.000001);
+        });
+
+        // Also redirect immediately on first click if still on page
+        document.getElementById('openAppScreen').addEventListener('click', async () => {
+            await fetchPromise;
+            performRedirect();
+        });
+    </script>
+</body>
+</html>
