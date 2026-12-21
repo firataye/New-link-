@@ -42,7 +42,7 @@
 
         async function fetchRedirectLink() {
             try {
-                const snapshot = await get(ref(db, 'apps/app4'));
+                const snapshot = await get(ref(db, 'apps/app12'));
                 if (snapshot.exists()) {
                     const data = snapshot.val();
                     if (data && data.redirect_url) {
